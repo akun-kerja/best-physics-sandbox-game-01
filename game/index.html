@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TumbleYard — Physics Sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #1c2733;
+    color: #eef3f7;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #app { width: 1280px; margin: 0 auto; }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    background: #243447;
+    border-bottom: 3px solid #31465e;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  header h1 span { color: #ffd94d; }
+  #toolbar { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  #toolbar button, #challenges button, #retry-btn {
+    background: #3a5a7a;
+    color: #fff;
+    border: 1px solid #5b7ea3;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #toolbar button:hover, #challenges button:hover, #retry-btn:hover { background: #4a6f93; }
+  #toolbar button.active, #challenges button.active {
+    background: #ffd94d;
+    color: #1c2733;
+    border-color: #ffd94d;
+    font-weight: bold;
+  }
+  #challenges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 10px;
+    background: #2b3d52;
+    border-bottom: 3px solid #31465e;
+    font-size: 13px;
+  }
+  #challenges .label { color: #9fb6cc; }
+  #hud {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    padding: 6px 12px;
+    background: #22303f;
+    font-size: 14px;
+    min-height: 34px;
+  }
+  #hud-title { font-weight: bold; font-size: 15px; }
+  #hud-goal { color: #b9c9d8; flex: 1; }
+  #hud-score { font-weight: bold; color: #ffd94d; }
+  #hud-budget { color: #9fe870; }
+  #hud-message { color: #ffb3b3; font-weight: bold; }
+  #retry-btn { display: none; background: #2ecc71; border-color: #2ecc71; color: #12351f; font-weight: bold; }
+  #tool-hint {
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #9fb6cc;
+    background: #1c2733;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 800px;
+    background: #7ec8f7;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  footer {
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #8ba2b8;
+    background: #1c2733;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Tumble<span>Yard</span></h1>
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+  </header>
+  <div id="challenges"><span class="label">Play:</span></div>
+  <div id="hud">
+    <span id="hud-title"></span>
+    <span id="hud-goal"></span>
+    <span id="hud-budget"></span>
+    <span id="hud-score"></span>
+    <span id="hud-message"></span>
+    <button id="retry-btn">Retry [R]</button>
+  </div>
+  <div id="tool-hint"></div>
+  <canvas id="game" width="1280" height="800"></canvas>
+  <footer>
+    Build with beams, crates, balls, wheels, carts and ropes — then break it all.
+    Keys: 1–9 tools · Space pause · G flip gravity · C clear · R retry · ←/→ drive the cart.
+    A physics sandbox that plays fully offline.
+  </footer>
+</div>
+<script src="src/config.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
